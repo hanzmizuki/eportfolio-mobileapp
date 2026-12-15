@@ -107,6 +107,7 @@
 
   /* ---------- Lab / project cards ---------- */
   .item { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+  .item > * { min-width: 0; }
   @media (max-width: 900px) { .item { grid-template-columns: 1fr; } }
   .item h3 { margin: 0; font-size: 22px; }
   .tag {
@@ -210,7 +211,7 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">TM2213 Mobile Programming · e-Portfolio</span>
-      <h1>Harith</h1>
+      <h1>Nik Harith Zikry Bin Mohd Azizul</h1>
       <div class="code">A211140_Harith_DrNorizal_Project2</div>
       <p class="lead">
         Hi! I'm Harith, a student who enjoys turning everyday problems into simple mobile apps.
@@ -221,7 +222,7 @@
     </div>
     <aside class="profile-card" aria-label="Student details">
       <dl>
-        <dt>Name</dt><dd>Harith</dd>
+        <dt>Name</dt><dd>Nik Harith Zikry Bin Mohd Azizul</dd>
         <dt>Matric No.</dt><dd>A211140</dd>
         <dt>Programme</dt><dd>Bachelor of Computer Science</dd>
         <dt>Course</dt><dd>TM2213 Mobile Programming</dd>
@@ -267,6 +268,11 @@
         <div class="shots">
           <figure><img src="images/lab1_home.jpg" alt="Lab 1 AquaFlow home screen" loading="lazy"><figcaption>Home screen</figcaption></figure>
         </div>
+        <div class="btns">
+          <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View code on GitHub</a>
+        </div>
       </div>
       <div class="video"><iframe src="https://www.youtube.com/embed/BDfB03F4W6A" title="Lab 1 video: UI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </article>
@@ -290,6 +296,11 @@
         <div class="shots">
           <figure><img src="images/lab2_home.jpg" alt="Lab 2 home screen with water usage card" loading="lazy"><figcaption>Home + usage card</figcaption></figure>
           <figure><img src="images/lab2_usage.jpg" alt="Lab 2 water usage input and progress" loading="lazy"><figcaption>Log usage</figcaption></figure>
+        </div>
+        <div class="btns">
+          <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab2" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View code on GitHub</a>
         </div>
       </div>
       <div class="video"><iframe src="https://www.youtube.com/embed/IN9y__JfWo0" title="Lab 2 video: Interaction" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -318,7 +329,7 @@
         <div class="btns">
           <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab3" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            Lab 3 code</a>
+            View code on GitHub</a>
         </div>
       </div>
       <div class="video"><iframe src="https://www.youtube.com/embed/9PTf2ndJ4mQ" title="Lab 3 video: Material Design" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -344,6 +355,11 @@
           <figure><img src="images/lab4_usage.jpg" alt="Lab 4 water usage screen" loading="lazy"><figcaption>Water Usage</figcaption></figure>
           <figure><img src="images/lab4_bills.jpg" alt="Lab 4 bills screen" loading="lazy"><figcaption>My Bills</figcaption></figure>
         </div>
+        <div class="btns">
+          <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View code on GitHub</a>
+        </div>
       </div>
       <div class="video"><iframe src="https://www.youtube.com/embed/K2knqi46Wn4" title="Lab 4 video: Navigation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </article>
@@ -368,6 +384,11 @@
           <figure><img src="images/lab5_home.jpg" alt="Lab 5 home screen showing saved data" loading="lazy"><figcaption>Home (saved data)</figcaption></figure>
           <figure><img src="images/lab5_usage.jpg" alt="Lab 5 usage screen with monthly overview" loading="lazy"><figcaption>Usage + history</figcaption></figure>
           <figure><img src="images/lab5_bills.jpg" alt="Lab 5 bills stored in Room" loading="lazy"><figcaption>Bills in Room</figcaption></figure>
+        </div>
+        <div class="btns">
+          <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab5" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View code on GitHub</a>
         </div>
       </div>
       <div class="video"><iframe src="https://www.youtube.com/embed/dnqeWRr3v3Q" title="Lab 5 video: Room" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
