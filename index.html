@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A211140_Harith_DrNorizal_Project2 · e-Portfolio</title>
+<meta name="description" content="TM2213 Mobile Programming e-Portfolio of Harith (A211140): Labs 1–5, Project 1 and Project 2 (AquaFlow, SDG 6).">
+<link rel="icon" href="images/logo.png">
+<style>
+  :root {
+    --ink: #0b1a2e;
+    --ink-soft: #4a5b73;
+    --paper: #f4f8fc;
+    --card: #ffffff;
+    --line: #dce6f2;
+    --deep: #06264d;
+    --blue: #0072dd;
+    --sky: #38bdf8;
+    --teal: #0ba58c;
+    --teal-soft: #d8f6ef;
+    --amber: #b45309;
+    --amber-soft: #fff1dc;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(11, 26, 46, .04), 0 8px 24px rgba(11, 26, 46, .06);
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Nav ---------- */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .9);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  .navlinks { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .navlinks::-webkit-scrollbar { display: none; }
+  .navlinks a {
+    text-decoration: none; color: var(--ink-soft); font-weight: 600; font-size: 14px;
+    padding: 10px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible { background: #eaf2fb; color: var(--blue); outline: none; }
+  @media (max-width: 760px) { .brand span { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(1200px 500px at 85% -10%, rgba(56, 189, 248, .45), transparent 60%),
+                linear-gradient(135deg, #06264d 0%, #0b3b74 55%, #0a5a8c 100%);
+    padding: 72px 0 96px;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 70px;
+    background: var(--paper);
+    clip-path: path("M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z");
+    -webkit-mask: linear-gradient(#000, #000);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #bfe6ff; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 12px 0 8px; letter-spacing: -.02em; }
+  .hero .code { font-family: ui-monospace, Consolas, monospace; font-size: 14px; color: #bfe6ff; word-break: break-all; }
+  .hero p.lead { font-size: 18px; color: #dbeeff; max-width: 60ch; margin: 18px 0 0; }
+  .profile-card {
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: var(--radius); padding: 22px; backdrop-filter: blur(6px);
+  }
+  .profile-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px; }
+  .profile-card dt { color: #9fd3f5; font-weight: 600; }
+  .profile-card dd { margin: 0; color: #fff; }
+  .sdg-pill {
+    margin-top: 18px; display: flex; gap: 12px; align-items: center;
+    background: #26bde2; color: #002b3d; border-radius: 14px; padding: 12px 14px; font-weight: 700;
+  }
+  .sdg-pill .num { font-size: 28px; line-height: 1; background: #fff; border-radius: 10px; padding: 6px 10px; }
+  .sdg-pill small { display: block; font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head .kicker { color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .sec-head h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 6px 0 6px; letter-spacing: -.01em; }
+  .sec-head p { color: var(--ink-soft); margin: 0; max-width: 70ch; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ---------- Lab / project cards ---------- */
+  .item { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+  @media (max-width: 900px) { .item { grid-template-columns: 1fr; } }
+  .item h3 { margin: 0; font-size: 22px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    padding: 4px 10px; border-radius: 999px; background: #e6f1fd; color: var(--blue); margin-bottom: 8px;
+  }
+  .tag.teal { background: var(--teal-soft); color: #047460; }
+  .item .desc { color: var(--ink-soft); margin: 10px 0 14px; }
+  .item ul.points { margin: 0 0 16px; padding-left: 20px; color: var(--ink); }
+  .item ul.points li { margin: 4px 0; }
+  .reflect {
+    border-left: 4px solid var(--sky); background: #f1f8fe; padding: 12px 16px; border-radius: 0 12px 12px 0;
+    font-size: 15px; color: #223a57;
+  }
+  .reflect strong { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-bottom: 2px; }
+  .video {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1a2e;
+    box-shadow: var(--shadow);
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video.pending { display: grid; place-items: center; color: #bcd3ea; text-align: center; padding: 20px; background: linear-gradient(135deg, #0b2747, #133a63); }
+  .video.pending b { display: block; color: #fff; font-size: 18px; margin-bottom: 4px; }
+  .shots { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 auto; width: 132px; scroll-snap-align: start; }
+  .shots img {
+    width: 132px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+    border-radius: 12px; border: 1px solid var(--line); cursor: zoom-in; background: #e9eef5;
+  }
+  .shots figcaption { font-size: 12px; color: var(--ink-soft); text-align: center; margin-top: 4px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px;
+    padding: 11px 16px; border-radius: 12px; min-height: 44px;
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #1c3050; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
+  .btn svg { width: 18px; height: 18px; }
+
+  .project { border-top: 6px solid var(--blue); }
+  .project.p2 { border-top-color: var(--teal); }
+  .problem { background: var(--amber-soft); color: #5b3205; border-radius: 12px; padding: 12px 14px; font-size: 15px; margin: 12px 0 14px; }
+  .problem strong { color: var(--amber); }
+  .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 14px; }
+  .pillars div { background: #f4f8fc; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .pillars b { display: block; color: var(--teal); font-size: 13px; }
+
+  /* ---------- Reflection / skills / resources ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .timeline li { position: relative; padding: 0 0 18px 40px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--sky);
+  }
+  .timeline b { display: block; }
+  .timeline span { color: var(--ink-soft); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+  .chip.strong { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .res-list { margin: 0; padding-left: 20px; }
+  .res-list li { margin: 6px 0; }
+  table.links { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.links th, table.links td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.links th { font-size: 13px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+  .muted { color: var(--ink-soft); }
+
+  footer { background: var(--deep); color: #bcd3ea; padding: 32px 0; margin-top: 40px; font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer b { color: #fff; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; background: rgba(4, 12, 24, .88); display: none; place-items: center; z-index: 100; padding: 20px; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-height: 88vh; width: auto; border-radius: 16px; }
+  .lightbox p { color: #fff; text-align: center; margin: 10px 0 0; }
+  .lightbox button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; font-size: 24px; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ======================= NAVIGATION ======================= -->
+<nav class="topnav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="images/logo.png" alt="AquaFlow logo"><span>Harith · e-Portfolio</span></a>
+    <div class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#labs">Labs</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#resources">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================= 1. STUDENT PROFILE ======================= -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">TM2213 Mobile Programming · e-Portfolio</span>
+      <h1>Harith</h1>
+      <div class="code">A211140_Harith_DrNorizal_Project2</div>
+      <p class="lead">
+        Hi! I'm Harith, a student who enjoys turning everyday problems into simple mobile apps.
+        Over this semester I built one app, <b>AquaFlow</b>, step by step from a single static screen in Lab 1
+        to a connected app with Room, Firebase, a live web API, the camera and GPS in Project 2.
+        My goal was to learn modern Android the way it is built today: Kotlin and Jetpack Compose.
+      </p>
+    </div>
+    <aside class="profile-card" aria-label="Student details">
+      <dl>
+        <dt>Name</dt><dd>Harith</dd>
+        <dt>Matric No.</dt><dd>A211140</dd>
+        <dt>Programme</dt><dd>Bachelor of Computer Science</dd>
+        <dt>Course</dt><dd>TM2213 Mobile Programming</dd>
+        <dt>Instructor</dt><dd>Dr Norizal</dd>
+      </dl>
+      <div class="sdg-pill">
+        <span class="num">6</span>
+        <span>SDG 6: Clean Water and Sanitation
+          <small>Because clean water is limited, and households waste it without seeing how much they use.</small>
+        </span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= 2. LAB SUBMISSIONS ======================= -->
+<section id="labs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Lab submissions</span>
+      <h2>Labs 1–5: building AquaFlow piece by piece</h2>
+      <p>Every lab added one skill to the same app, so each screenshot below is the same AquaFlow growing up. Tap a screenshot to enlarge it.</p>
+    </div>
+
+    <!-- LAB 1 -->
+    <article class="card item">
+      <div>
+        <span class="tag">Lab 1 · UI</span>
+        <h3>Static home screen with Compose layouts</h3>
+        <p class="desc">I designed the first AquaFlow home screen using only Compose layout building blocks.</p>
+        <ul class="points">
+          <li>Header with logo, profile chips, coin balance and notifications</li>
+          <li>Account card, announcement card and AquaRewardS card</li>
+          <li>Bottom navigation bar built from <code>Row</code>, <code>Column</code>, <code>Box</code> and <code>Image</code></li>
+        </ul>
+        <p class="reflect"><strong>Reflection</strong>
+          Lab 1 taught me to think in nested Rows and Columns instead of dragging views around.
+          Getting padding and alignment right took the most time, and I learned that small helper composables
+          like <code>Chip</code> keep the screen code short.
+        </p>
+        <div class="shots">
+          <figure><img src="images/lab1_home.jpg" alt="Lab 1 AquaFlow home screen" loading="lazy"><figcaption>Home screen</figcaption></figure>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/BDfB03F4W6A" title="Lab 1 video: UI" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+
+    <!-- LAB 2 -->
+    <article class="card item">
+      <div>
+        <span class="tag">Lab 2 · Interaction</span>
+        <h3>Water usage tracker with state</h3>
+        <p class="desc">I replaced the static promo card with a working Water Usage card.</p>
+        <ul class="points">
+          <li><code>TextField</code> and Add button to log litres, stored with <code>remember { mutableStateOf() }</code></li>
+          <li>Input validation, with an error message for empty or zero values</li>
+          <li>Editable monthly goal, a daily budget and progress bars that change colour: on track, warning, over goal</li>
+        </ul>
+        <p class="reflect"><strong>Reflection</strong>
+          This was the first time the app reacted to the user. I learned how recomposition works: when state changes,
+          only the affected UI redraws. Handling bad input (letters, negative numbers) showed me that validation
+          is part of good UX, not an extra.
+        </p>
+        <div class="shots">
+          <figure><img src="images/lab2_home.jpg" alt="Lab 2 home screen with water usage card" loading="lazy"><figcaption>Home + usage card</figcaption></figure>
+          <figure><img src="images/lab2_usage.jpg" alt="Lab 2 water usage input and progress" loading="lazy"><figcaption>Log usage</figcaption></figure>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/IN9y__JfWo0" title="Lab 2 video: Interaction" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+
+    <!-- LAB 3 -->
+    <article class="card item">
+      <div>
+        <span class="tag">Lab 3 · Material Design</span>
+        <h3>Material 3 theme and animation</h3>
+        <p class="desc">I moved the app from hard-coded colours to a proper Material 3 design system.</p>
+        <ul class="points">
+          <li>Colour scheme, typography scale and shapes defined in the theme files</li>
+          <li><code>ElevatedCard</code> and <code>OutlinedCard</code> for visual hierarchy</li>
+          <li>Account card that expands on tap with <code>animateContentSize</code> and a rotating arrow</li>
+        </ul>
+        <p class="reflect"><strong>Reflection</strong>
+          Deleting every hard-coded colour and using <code>MaterialTheme.colorScheme</code> instead felt slow, but afterwards
+          changing the whole look only meant editing one file. The spring animation from the Woof codelab made the app
+          feel much more polished for very little code.
+        </p>
+        <div class="shots">
+          <figure><img src="images/lab3_home.jpg" alt="Lab 3 Material themed home screen" loading="lazy"><figcaption>Themed home</figcaption></figure>
+          <figure><img src="images/lab3_usage.jpg" alt="Lab 3 expanded account card and usage" loading="lazy"><figcaption>Cards + usage</figcaption></figure>
+        </div>
+        <div class="btns">
+          <a class="btn ghost" href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            Lab 3 code</a>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/9PTf2ndJ4mQ" title="Lab 3 video: Material Design" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+
+    <!-- LAB 4 -->
+    <article class="card item">
+      <div>
+        <span class="tag">Lab 4 · Navigation</span>
+        <h3>Six screens, one ViewModel</h3>
+        <p class="desc">I split AquaFlow into six screens: Home, Usage, Bills, Bill Detail, Rewards and Profile.</p>
+        <ul class="points">
+          <li><code>NavHost</code> with an enum of routes, a top bar with an Up button, and a floating bottom nav</li>
+          <li>Bill id passed as a route argument (<code>BillDetail/{billId}</code>)</li>
+          <li>A shared <code>ViewModel</code> exposing <code>StateFlow</code>, plus a share <code>Intent</code> like Cupcake's "Send order"</li>
+        </ul>
+        <p class="reflect"><strong>Reflection</strong>
+          The hardest part was deciding what belongs in the ViewModel and what stays in a screen. Once all data lived in one
+          <code>UiState</code>, logging usage on one screen updated Home automatically, which showed me why a single source of truth matters.
+        </p>
+        <div class="shots">
+          <figure><img src="images/lab4_home.jpg" alt="Lab 4 home screen" loading="lazy"><figcaption>Home</figcaption></figure>
+          <figure><img src="images/lab4_usage.jpg" alt="Lab 4 water usage screen" loading="lazy"><figcaption>Water Usage</figcaption></figure>
+          <figure><img src="images/lab4_bills.jpg" alt="Lab 4 bills screen" loading="lazy"><figcaption>My Bills</figcaption></figure>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/K2knqi46Wn4" title="Lab 4 video: Navigation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+
+    <!-- LAB 5 -->
+    <article class="card item">
+      <div>
+        <span class="tag">Lab 5 · Room</span>
+        <h3>Saving data on the phone with Room</h3>
+        <p class="desc">I made AquaFlow's data permanent with the Room database.</p>
+        <ul class="points">
+          <li>Entities and DAOs for usage logs, bills, account and redemptions, with DAOs returning <code>Flow</code></li>
+          <li>Database singleton at version 2, with a real <code>MIGRATION_1_2</code></li>
+          <li>Repository, <code>AppContainer</code> and a ViewModel factory; data checked live in Database Inspector</li>
+        </ul>
+        <p class="reflect"><strong>Reflection</strong>
+          Room changed how I think about state: the database became the source of truth and the UI just follows its
+          <code>Flow</code>. I learned why DAOs use <code>suspend</code>, and that a missing migration can silently wipe user data,
+          so I wrote one instead of using destructive fallback.
+        </p>
+        <div class="shots">
+          <figure><img src="images/lab5_home.jpg" alt="Lab 5 home screen showing saved data" loading="lazy"><figcaption>Home (saved data)</figcaption></figure>
+          <figure><img src="images/lab5_usage.jpg" alt="Lab 5 usage screen with monthly overview" loading="lazy"><figcaption>Usage + history</figcaption></figure>
+          <figure><img src="images/lab5_bills.jpg" alt="Lab 5 bills stored in Room" loading="lazy"><figcaption>Bills in Room</figcaption></figure>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/dnqeWRr3v3Q" title="Lab 5 video: Room" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= 3. PROJECT SUBMISSIONS ======================= -->
+<section id="projects" style="background:#eaf2fb">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Project submissions</span>
+      <h2>Projects: AquaFlow for SDG 6</h2>
+      <p>Project 1 combines Labs 1–4 into a complete app. Project 2 builds on Lab 5 and adds two more screens, a web API, sensors and the cloud.</p>
+    </div>
+
+    <!-- PROJECT 1 -->
+    <article class="card item project">
+      <div>
+        <span class="tag">Project 1 · Lab 4 + working features</span>
+        <h3>AquaFlow: water usage and billing</h3>
+        <p class="problem"><strong>Problem statement:</strong> Households only see their water usage once a month, when the bill arrives,
+          and by then it is too late to change their habits. AquaFlow shows usage every day against a budget and rewards saving.</p>
+        <ul class="points">
+          <li>6 screens with Navigation Compose and a shared ViewModel</li>
+          <li>Daily budget, monthly goal, bill history and payment, rewards and an editable profile</li>
+          <li>Input validation, and sharing a usage summary with other apps</li>
+        </ul>
+        <p class="reflect"><strong>Lessons learned</strong>
+          Planning the screens and the shared <code>UiState</code> before coding saved me from rewriting later.
+          Keeping screens stateless (state in, events out) made each one easy to preview and to change during the live Q&amp;A.
+        </p>
+        <div class="shots">
+          <figure><img src="images/p1_home.jpg" alt="Project 1 home screen" loading="lazy"><figcaption>Home</figcaption></figure>
+          <figure><img src="images/p1_usage.jpg" alt="Project 1 water usage" loading="lazy"><figcaption>Water Usage</figcaption></figure>
+          <figure><img src="images/p1_bills.jpg" alt="Project 1 bills" loading="lazy"><figcaption>My Bills</figcaption></figure>
+          <figure><img src="images/p1_detail.jpg" alt="Project 1 bill details" loading="lazy"><figcaption>Bill Details</figcaption></figure>
+          <figure><img src="images/p1_rewards.jpg" alt="Project 1 rewards" loading="lazy"><figcaption>AquaRewardS</figcaption></figure>
+          <figure><img src="images/p1_profile.jpg" alt="Project 1 profile" loading="lazy"><figcaption>My Profile</figcaption></figure>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/hanzmizuki/A211140_Harith_DrNorizal_Project1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View on GitHub</a>
+        </div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube.com/embed/7oDy4eBcs1w" title="Project 1 VSR video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="card item project p2">
+      <div>
+        <span class="tag teal">Project 2 · Lab 5 + API + Sensors + Cloud</span>
+        <h3>AquaFlow 2.0: connected, persistent, hardware-aware</h3>
+        <p class="problem"><strong>Problem statement:</strong> The average Malaysian uses around 200 litres of water a day, and leaking pipes
+          waste even more when nobody reports them. AquaFlow 2.0 keeps a permanent personal usage record and lets the community
+          report leaks with a photo and a GPS location.</p>
+        <div class="pillars">
+          <div><b>Room</b>Usage logs, goal, leak reports and profile photo saved on the phone</div>
+          <div><b>Firebase</b>Firestore community leak feed (real-time) and Firebase Auth login</div>
+          <div><b>REST API</b>Open-Meteo live weather and a rain-based water tip, via Retrofit</div>
+          <div><b>Sensors</b>CameraX photo and GPS location for each leak report</div>
+        </div>
+        <ul class="points">
+          <li>9 screens, including Login, Community Water Watch and Report a Leak</li>
+          <li>Redesigned dark and light theme, chosen in Profile</li>
+        </ul>
+        <p class="reflect"><strong>Lessons learned</strong>
+          Each pillar taught me something I didn't expect:
+          a Firebase BoM built with a newer Kotlin version broke my build until I pinned an older one;
+          raising the Room version wiped my saved reports until I wrote a proper <code>Migration(2, 3)</code>;
+          and the emulator's GPS points to California unless you set the location yourself.
+          Reading error messages carefully became my most useful skill.
+        </p>
+        <div class="shots">
+          <figure><img src="images/p2_home.jpg" alt="Project 2 home screen, dark theme" loading="lazy"><figcaption>Home</figcaption></figure>
+          <figure><img src="images/p2_usage.jpg" alt="Project 2 water usage saved in Room" loading="lazy"><figcaption>Usage (Room)</figcaption></figure>
+          <figure><img src="images/p2_bills.jpg" alt="Project 2 bills" loading="lazy"><figcaption>Bills</figcaption></figure>
+          <figure><img src="images/p2_rewards.jpg" alt="Project 2 rewards" loading="lazy"><figcaption>Rewards</figcaption></figure>
+          <figure><img src="images/p2_profile.jpg" alt="Project 2 profile with theme switch" loading="lazy"><figcaption>Profile</figcaption></figure>
+          <figure><img src="images/p2_light.jpg" alt="Project 2 home screen, light theme" loading="lazy"><figcaption>Light theme</figcaption></figure>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/hanzmizuki/A211140_Harith_DrNorizal_Project2" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View on GitHub</a>
+        </div>
+      </div>
+      <!-- TODO Project 2 VSR: bila dah upload, ganti div ni dengan:
+           <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Project 2 VSR video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div> -->
+      <div class="video pending"><div><b>Project 2 VSR</b>Video coming soon</div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= 4. REFLECTION & LEARNING JOURNEY ======================= -->
+<section id="reflection">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Reflection &amp; learning journey</span>
+      <h2>From one static screen to a connected app</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">My growth</h3>
+        <p>
+          In Lab 1, I could only place boxes on a screen. By Project 2, I was designing how data flows from a sensor or an API,
+          through a ViewModel, into Room or Firestore, and back to the UI. Building the same app all semester meant every new
+          lab had to fit into code I wrote earlier, which taught me to keep things organised: shared components, one
+          <code>UiState</code>, and clear layers.
+        </p>
+        <p>
+          My biggest challenges were the invisible parts: state that resets when the app closes, version conflicts between libraries,
+          and database migrations. Solving them made me much more patient with error messages, and much more confident
+          explaining and changing my own code live.
+        </p>
+        <p style="margin-bottom:0">
+          <b>SDG impact:</b> AquaFlow makes water use visible every day instead of once a month, and lets neighbours
+          report leaks with a photo and a location. Small apps like this can turn SDG 6 from a slogan into a daily habit.
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Milestones</h3>
+        <ol class="timeline">
+          <li><b>Lab 1: UI</b><span>Compose layouts, first AquaFlow home screen</span></li>
+          <li><b>Lab 2: Interaction</b><span>State, TextField and input validation</span></li>
+          <li><b>Lab 3: Material Design</b><span>Theme system, cards and animation</span></li>
+          <li><b>Lab 4: Navigation</b><span>Six screens and a shared ViewModel</span></li>
+          <li><b>Project 1</b><span>Complete multi-screen AquaFlow</span></li>
+          <li><b>Lab 5: Room</b><span>Permanent local data with Flow</span></li>
+          <li><b>Project 2</b><span>Firebase, REST API, Camera and GPS</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5. SKILLS & TECH STACK ======================= -->
+<section id="skills" style="background:#eaf2fb">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Skills &amp; tech stack</span>
+      <h2>What I can use confidently</h2>
+    </div>
+    <div class="card">
+      <div class="chips">
+        <span class="chip strong">Kotlin</span>
+        <span class="chip strong">Jetpack Compose</span>
+        <span class="chip strong">Material 3</span>
+        <span class="chip strong">Navigation Compose</span>
+        <span class="chip strong">ViewModel + StateFlow</span>
+        <span class="chip strong">Room</span>
+        <span class="chip">Kotlin Coroutines &amp; Flow</span>
+        <span class="chip">Retrofit + Gson</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">Firebase Firestore</span>
+        <span class="chip">Firebase Authentication</span>
+        <span class="chip">CameraX</span>
+        <span class="chip">Fused Location (GPS)</span>
+        <span class="chip">Runtime permissions</span>
+        <span class="chip">Android Intents</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <span class="chip">Android Studio &amp; Database Inspector</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6 & 7. RESOURCES + LINKS ======================= -->
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Resources &amp; references</span>
+      <h2>APIs, libraries and links</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0">APIs &amp; libraries</h3>
+        <ul class="res-list">
+          <li><a href="https://developer.android.com/courses/android-basics-compose/course" target="_blank" rel="noopener">Android Basics with Compose</a> codelabs (Woof, Cupcake, Inventory)</li>
+          <li><a href="https://developer.android.com/jetpack/compose" target="_blank" rel="noopener">Jetpack Compose</a>, Material 3, Navigation Compose</li>
+          <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener">Room</a> persistence library</li>
+          <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener">Firebase Firestore</a> &amp; Firebase Authentication</li>
+          <li><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener">Retrofit</a> + Gson converter</li>
+          <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> weather API (free, CC BY 4.0)</li>
+          <li><a href="https://developer.android.com/media/camera/camerax" target="_blank" rel="noopener">CameraX</a> and Google Play Services Location</li>
+          <li><a href="https://coil-kt.github.io/coil/" target="_blank" rel="noopener">Coil</a> image loading, Sora font (SIL OFL)</li>
+        </ul>
+        <h3>AI assistance</h3>
+        <p class="muted" style="margin:0">
+          I used Claude (Anthropic) as an assistant for UI design ideas, debugging build errors, code review and
+          help structuring this e-Portfolio. I reviewed, tested and understand all the code in my submissions.
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Lab &amp; project links</h3>
+        <table class="links">
+          <thead><tr><th>Work</th><th>Video</th><th>Code</th></tr></thead>
+          <tbody>
+            <tr><td>Lab 1: UI</td><td><a href="https://youtu.be/BDfB03F4W6A" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab1" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Lab 2: Interaction</td><td><a href="https://youtu.be/IN9y__JfWo0" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab2" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Lab 3: Material Design</td><td><a href="https://youtu.be/9PTf2ndJ4mQ" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab3" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Lab 4: Navigation</td><td><a href="https://youtu.be/K2knqi46Wn4" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab4" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Lab 5: Room</td><td><a href="https://youtu.be/dnqeWRr3v3Q" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/AquaFlow/tree/main/Lab5" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Project 1</td><td><a href="https://youtu.be/7oDy4eBcs1w" target="_blank" rel="noopener">YouTube</a></td><td><a href="https://github.com/hanzmizuki/A211140_Harith_DrNorizal_Project1" target="_blank" rel="noopener">GitHub</a></td></tr>
+            <tr><td>Project 2</td><td class="muted"><!-- TODO Project 2 VSR -->Coming soon</td><td><a href="https://github.com/hanzmizuki/A211140_Harith_DrNorizal_Project2" target="_blank" rel="noopener">GitHub</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Harith</b> · A211140 · TM2213 Mobile Programming · Dr Norizal</span>
+    <span>© 2026 · SDG 6 Clean Water and Sanitation</span>
+  </div>
+</footer>
+
+<!-- Lightbox: tekan screenshot untuk besarkan -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" aria-label="Close preview">×</button>
+  <div><img alt=""><p></p></div>
+</div>
+<script>
+  (function () {
+    const box = document.getElementById('lightbox');
+    const big = box.querySelector('img');
+    const cap = box.querySelector('p');
+    const closeBtn = box.querySelector('button');
+    let opener = null;
+    function close() { box.classList.remove('open'); if (opener) opener.focus(); }
+    document.querySelectorAll('.shots img').forEach(function (img) {
+      img.tabIndex = 0;
+      function open() {
+        opener = img;
+        big.src = img.src; big.alt = img.alt;
+        cap.textContent = img.closest('figure').querySelector('figcaption').textContent;
+        box.classList.add('open'); closeBtn.focus();
+      }
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  })();
+</script>
+</body>
+</html>
